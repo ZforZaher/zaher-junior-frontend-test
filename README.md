@@ -131,4 +131,39 @@ careers@fekracorp.com
 
 Good luck.
 
+---
 
+# My Solution
+
+You need Node.js 22.13 or newer (on version 24, 24.3 or newer).
+
+## React Task Manager
+
+```bash
+cd react-task-manager
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal. Run the tests with `npm test`.
+
+- The store keeps the tasks and the chosen filter. The visible tasks are worked out by a selector, so there is never a second list to keep in sync.
+- `redux/storage.js` is the only file that uses `localStorage`. Damaged saved data gives an empty list instead of a crash.
+- Text being typed and edit mode stay in `useState`, because only one component needs them.
+- Known limit: with the app open in two tabs, the last tab that saves wins.
+
+## React Native User List
+
+```bash
+cd react-native-user-list
+npm install
+npm start
+```
+
+Then scan the QR code with Expo Go, or press `w` to open it in the browser. Run the tests with `npm test`.
+
+- "Load More" asks the API for the next 5 users (`?_page=2&_limit=5`), instead of loading everyone at once.
+- Every successful load is saved with AsyncStorage. If the API can't be reached, the app shows that copy with a note. With no copy, it shows an error and a retry button.
+- The address is joined into one line in `services/usersApi.js`, before the user reaches Redux.
+- `FlatList` draws only the rows near the screen, and `UserCard` uses `memo`, so a card is drawn again only when its user changes.
+- Known limit: search looks through the users loaded so far.
